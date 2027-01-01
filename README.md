@@ -29,3 +29,7 @@ Test: `node tools/check.js <folder for screenshots>`
 ## Raw data
 
 `data/` is not in the public repository: the registry file contains phone numbers, which the site does not use.
+
+## Reports
+
+"Report a mistake" opens a Tally form; its address is `REPORT` in `docs/index.html`. Check a report before changing the data.

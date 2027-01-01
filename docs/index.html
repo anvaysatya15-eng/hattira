@@ -72,8 +72,8 @@ footer{background:light-dark(#171a18,#101211);color:#e8eae3;padding-block:28px 3
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-// Google Form pre-filled link, ending in "entry.<number>=" for the "Which centre?" question. Empty hides the report links.
-const REPORT='';
+// Report form (Tally). The centre is passed in the address. Empty hides the report links.
+const REPORT='https://tally.so/r/4aL0LO?centre=';
 const rep=f=>REPORT+encodeURIComponent(f?`${full(f)}, ${f[2]} (${f[3]}, ${f[4]})`:'');
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const en={};document.querySelectorAll('[data-t]').forEach(e=>en[e.dataset.t]=e.textContent);

@@ -1,0 +1,11 @@
+// node tools/check.js <screenshot dir> : serves docs/, drives it, prints what it found
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),out=process.argv[2];
+(async()=>{const s=http.createServer((q,r)=>{const f=path.join(__dirname,'../docs',q.url==='/'?'index.html':q.url);fs.existsSync(f)?r.end(fs.readFileSync(f)):(r.statusCode=404,r.end())}).listen(8123);
+const b=await chromium.launch(),errs=[];const mk=async o=>{const c=await b.newContext(o),p=await c.newPage();p.on('console',m=>m.type()==='error'&&errs.push(m.text()));p.on('pageerror',e=>errs.push(e.message));await p.goto('http://localhost:8123/');await p.waitForSelector('.rung',{timeout:8000}).catch(async()=>{console.log('NO RESULTS',errs,await p.innerText('body'));process.exit(1)});return p};
+const read=p=>p.$$eval('.rung',r=>r.map(x=>x.querySelector('.stone').innerText.replace(/\n/g,'')+' '+x.querySelector('.name').innerText));
+const p=await mk({viewport:{width:1200,height:900},geolocation:{latitude:12.9716,longitude:77.5946},permissions:['geolocation']});await p.waitForTimeout(600);await p.screenshot({path:out+'/desk.png'});
+for(const q of ['574201','Mysore','Hubli','Chikodi','ಬೆಳಗಾವಿ','Jagalur','Agumbe','Bangalore','zzzz','582101']){await p.fill('#q',q);const first=await p.$$eval('#list li',l=>l.slice(0,3).map(x=>x.innerText.replace(/\n/g,' / ')));await p.press('#q','Enter');console.log(q,'->',first.join(' ; '),'\n   ',await p.innerText('#place'),'|',(await read(p)).join(' | '))}
+await p.click('#gps');await p.waitForTimeout(300);console.log('GPS',await p.innerText('#place'),(await read(p)).join(' | '));
+await p.click('#map',{position:{x:200,y:200}});console.log('TAP',await p.innerText('#place'));
+const m=await mk({viewport:{width:390,height:844},colorScheme:'dark'});await m.screenshot({path:out+'/phone_en.png'});await m.click('#lang');await m.waitForTimeout(500);console.log('blank text',await m.$$eval('[data-t]',e=>e.filter(x=>!x.textContent||x.textContent==='undefined').map(x=>x.dataset.t)));await p.screenshot({path:out+'/deskfull.png',fullPage:true});await m.screenshot({path:out+'/phone.png',fullPage:true});await m.evaluate(()=>scrollTo(0,0));await m.screenshot({path:out+'/phone_kn.png'});
+console.log('overflow',await m.evaluate(()=>document.documentElement.scrollWidth),'errors',errs);await b.close();s.close()})()

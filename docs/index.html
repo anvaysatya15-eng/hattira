@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hattira yaava aspatre? Nearest government hospital in Karnataka</title>
+<meta name="claude:search" content="Finds the nearest government health facility at each level of care in Karnataka: primary health centre, community health centre, taluk hospital, district hospital and medical college hospital. A person types a pincode, town or village, or taps a dot map, and reads distances on painted kilometre stones. In English and Kannada. Also a hospital locator, PHC finder or health facility map.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Noto+Sans+Kannada:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1e1c);--ink:light-dark(#171a18,#f1f2ec);--soft:light-dark(#565c58,#b3b9b2);--line:light-dark(#d9dcd6,#3a3f3b);--map:light-dark(#eff0ea,#232725);--dot:light-dark(#b9bdb4,#50564f);--link:light-dark(#0b5a3c,#8fd8b2);
+--y:#ffc91f;--l0:#e8641b;--l1:#1f6fb5;--l2:#2b2f2d;--l3:#16794c;--l4:#ffc91f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,"Noto Sans Kannada",system-ui,sans-serif;overflow-x:clip}
+header,main,footer{padding-inline:max(16px,calc((100vw - 1180px)/2))}
+header{background:var(--y);color:#171a18;padding-block:20px 22px}
+.top{display:flex;justify-content:space-between;align-items:start;gap:16px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0;font-weight:800;text-wrap:balance}
+html:lang(kn) h1{line-height:1.35}
+.tagline{margin:4px 0 16px;font-size:clamp(18px,2.4vw,22px);line-height:1.3;font-weight:600}
+h2{font-size:24px;line-height:1.2;margin:0 0 4px;font-weight:800}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #1f6fb5;outline-offset:2px}
+#lang{flex:none;min-height:44px;padding:0 16px;border:2px solid #171a18;border-radius:8px;background:none;font-weight:600}
+.find{display:flex;flex-wrap:wrap;gap:10px;max-width:760px}
+.box{position:relative;flex:1 1 260px}
+#q{width:100%;height:52px;padding:0 16px;border:2px solid #171a18;border-radius:8px;background:#fff;color:#171a18;font-size:18px}
+#q::placeholder{color:#5d625e}
+#gps{min-height:52px;padding:0 20px;border:0;border-radius:8px;background:#171a18;color:#fff;font-weight:600}
+#list{position:absolute;z-index:5;inset:56px 0 auto;margin:0;padding:6px;list-style:none;background:#fff;color:#171a18;border:2px solid #171a18;border-radius:8px;max-height:340px;overflow:auto}
+#list li{padding:9px 10px;border-radius:5px;cursor:pointer;line-height:1.3}#list li[aria-selected=true],#list li:hover{background:#ffe793}
+#list small{display:block;font-size:14px;color:#565c58}
+.sos{margin:14px 0 0}.sos a{color:inherit;font-weight:800}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding-block:24px 40px}
+.where{margin:0 0 16px;color:var(--soft)}
+.warn{margin:0 0 16px;padding:10px 14px;background:#ffe793;color:#171a18;border-radius:8px}
+.note a{color:inherit;font-weight:600;display:inline-block;padding:4px 0}
+.care{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 32px}.care li{border-top:1px solid var(--line);padding:10px 0}.care b{display:block}.care span{color:var(--soft)}
+.mapbox{position:sticky;top:16px;align-self:start}
+canvas{display:block;width:100%;height:min(640px,76vh);background:var(--map);border-radius:10px;touch-action:none;cursor:crosshair}
+.zoom{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.zoom button{min-width:44px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:600}
+.hint{margin:8px 0 0;font-size:14px;color:var(--soft)}
+.rung{display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.rung:first-child{border:0;padding-top:0}
+.stone{align-self:start;border-radius:46px 46px 6px 6px;overflow:hidden;background:#fbfbf7;color:#171a18;text-align:center;box-shadow:inset 0 0 0 1px #c9ccc4,0 5px 0 -1px light-dark(#c3c6bd,#0c0e0d)}
+.stone i{display:block;height:34px;background:var(--c)}
+.stone b{display:block;font-size:30px;line-height:1;font-weight:800;padding-top:10px;font-variant-numeric:tabular-nums}
+.stone span{display:block;font-size:15px;padding-bottom:10px;font-weight:600}
+h3{margin:0;font-size:15px;font-weight:600;color:var(--soft);line-height:1.35}
+.name{margin:1px 0 2px;font-size:21px;line-height:1.22;font-weight:800;overflow-wrap:anywhere}
+.name a{color:inherit;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--line)}.name a:hover{text-decoration-color:currentColor}a.stone{text-decoration:none}
+.rung p{margin:0 0 4px}.for{color:var(--soft);font-size:15px;line-height:1.4}
+.go{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--link)}
+.tag{display:inline-block;padding:0 8px;border:1px solid currentColor;border-radius:4px;font-size:14px;font-weight:600}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--link);font-weight:600}summary::before{content:"+";width:18px}[open]>summary::before{content:"–"}
+.acts{display:flex;flex-wrap:wrap;gap:0 22px;align-items:start}.acts details[open]{flex-basis:100%}
+.more{margin:0;padding:0;list-style:none}.more li{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding:6px 0}.more a{color:inherit}.more b{white-space:nowrap}
+section.wide{grid-column:1/-1;border-top:3px solid var(--ink);padding-top:20px}
+.spec{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:0 32px;margin:12px 0 0;padding:0;list-style:none}
+.spec li{border-top:1px solid var(--line);padding:10px 0}.spec a{color:inherit;font-weight:600}.spec div{color:var(--soft);font-size:15px}
+footer{background:light-dark(#171a18,#101211);color:#e8eae3;padding-block:28px 36px}footer p{max-width:72ch;margin:0 0 10px}footer a{color:var(--y)}footer h2{margin-bottom:10px}
+@media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}.mapbox{position:relative;top:0;grid-row:2}canvas{height:360px}#gps{flex:1 1 100%}}
+@media(min-width:681px){.mapbox{grid-area:1/2}.mapbox+div{grid-area:1/1}}
+</style></head><body>
+<header><div class="top"><div><h1 data-t="name">Hattira yaava aspatre?</h1><p class="tagline" data-t="title">Nearest government hospital in Karnataka</p></div><button id="lang" lang="kn">ಕನ್ನಡ</button></div>
+<div class="find"><div class="box"><input id="q" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-label="Pincode, town or village" placeholder="Pincode, town or village"><ul id="list" role="listbox" hidden></ul></div>
+<button id="gps" hidden data-t="gps">Use my location</button></div>
+<p class="sos"><span data-t="sos">In an emergency, call an ambulance first:</span> <a href="tel:108">108</a> <span data-t="or">or</span> <a href="tel:112">112</a>. <span data-t="help">Health advice line:</span> <a href="tel:104">104</a></p></header>
+<main><div class="mapbox"><canvas id="map" role="img" aria-label="Map of health facilities"></canvas><div class="zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="all" data-t="all">Whole state</button></div><p class="hint" data-t="hint">Tap anywhere on the map to measure from there. Grey dots are villages with a health sub-centre.</p></div>
+<div><h2 id="place">Loading facilities…</h2><p class="where" id="where" aria-live="polite"></p><p class="warn" id="warn" role="status" hidden></p><p class="warn note"><span data-t="nt">Call 104 before you travel. Some centres are missing, and some may have moved or closed.</span> <a href="#care" data-t="nl">Read all cautions</a></p><div id="rungs"></div></div>
+<section class="wide"><h2 data-t="sh">Specialist government hospitals</h2><p class="for" data-t="sp">These treat one kind of illness or patient, so they are kept apart from the list above. Most see patients referred by another hospital.</p><ul class="spec" id="spec"></ul></section>
+<section class="wide" id="care" tabindex="-1"><h2 data-t="ah">Before you travel</h2><ul class="care"><li><b data-t="c0">Emergencies.</b> <span data-t="d0">Do not use this list to choose where to go. Call 108 or 112 and let the ambulance decide.</span></li><li><b data-t="c1">Call 104 before you go.</b> <span data-t="d1">The register does not say when it was last checked. A centre may have moved, closed or been upgraded.</span></li><li><b data-t="c2">Doctors, beds and hours are not checked.</b> <span data-t="d2">“Listed as 24×7” does not guarantee that a doctor is there at night. The services described for each level are typical, not a promise for that centre.</span></li><li><b data-t="c3">Some centres are missing.</b> <span data-t="d3">About 360 primary health centres and clinics known to the state are not here, so there may be one closer to you than the one shown.</span></li><li><b data-t="c4">Map positions can be wrong.</b> <span data-t="d4">Ask locally when you get close. Distances for a pincode start from the approximate middle of its area.</span></li><li><b data-t="c5">Distances are in a straight line.</b> <span data-t="d5">The road is usually longer, often much longer in the Western Ghats.</span></li><li><b data-t="c6">Bengaluru names and clinics.</b> <span data-t="d6">Most Namma Clinics come from a 2023 list. Some other city centres are named after their area, so the sign outside may differ.</span></li><li><b data-t="c7">Only government facilities inside Karnataka are shown.</b> <span data-t="d7">Near the state border, a hospital in the next state may be closer. ESI hospitals, which serve insured workers, are left out.</span></li><li><b data-t="c8">This is not medical advice.</b> <span data-t="d8">It shows where facilities are, not which one is right for your illness.</span></li><li><b data-t="c9">Google Maps links share your starting point.</b> <span data-t="d9">Opening one sends the place you searched, or your location, to Google.</span></li><li><b data-t="c10">Kannada text.</b> <span data-t="d10">The Kannada on this site has not yet been checked by a native speaker. If something is unclear, compare it with the English.</span></li></ul></section></main>
+<footer><p><span data-t="src">Sources:</span> National Identification Number (NIN) registry of health facilities, Ministry of Health and Family Welfare, used under the <a href="https://data.gov.in/government-open-data-license-india">Government Open Data License – India</a>; © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL) and <a href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation</a> (CDLA-Permissive 2.0) for large hospitals, some taluk and urban centres, and pincodes; KSRSAC, via <a href="https://data.opencity.in/dataset/bengaluru-urban-public-health-centres">OpenCity</a>, for Bengaluru’s Namma Clinics (2023 list) and referral hospitals. <span data-t="ind">This is an independent site, not run by the government.</span></p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const en={};document.querySelectorAll('[data-t]').forEach(e=>en[e.dataset.t]=e.textContent);
+Object.assign(en,{q:'Pincode, town or village',other:'ಕನ್ನಡ',km:'km',m:'m',lv:['Primary health centre (PHC)','Community health centre (CHC)','Taluk hospital','District hospital','Medical college hospital (tertiary care)'],
+short:['PHC','CHC','','',''],
+use:['Go first for fever, vaccines, pregnancy check-ups, BP and sugar, small wounds.','About 30 beds. Deliveries, admission for common illness, some specialists.','More specialists, and caesarean births at many.','Surgery, intensive care, X-ray and scans, most specialists.','Complex surgery and super-specialist care, often by referral.'],
+dir:'Open in Google Maps',next:'Next nearest',old:'From a 2023 list. Check that it is still open.',h24:'Listed as 24×7',urban:'urban centre',same:'Same site as the district hospital. It is also a teaching hospital.',new:'Newer college (opened since 2021): some super-specialities may not be available yet.',
+dist:'district',from:'Straight-line distance from here',pin:'Measured from the approximate middle of the pincode area',ex:'Example place. Search for yours above.',point:'Point on the map',me:'Your location',near:'near',none:'No match. Try a nearby town, a taluk name or your pincode.',
+out:'This point is outside Karnataka. Only facilities inside the state are listed.',gpsno:'Your location could not be read. Type your pincode or tap the map.',fail:'The facility list did not load. Check your connection and reload the page.',
+bear:['north','north-east','east','south-east','south','south-west','west','north-west'],
+sp:{cancer:'Cancer',heart:'Heart',child:'Children',kidney:'Kidney and urology',trauma:'Accidents and bones',chest:'Lungs and TB',women:'Women, childbirth and newborns',mind:'Mental health and brain',eye:'Eyes'}});
+en.sub=en.sp&&document.querySelector('[data-t=sp]').textContent;document.querySelector('[data-t=sp]').dataset.t='sub';
+const kn={name:'ಹತ್ತಿರ ಯಾವ ಆಸ್ಪತ್ರೆ?',title:'ಕರ್ನಾಟಕದಲ್ಲಿ ಹತ್ತಿರದ ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ',gps:'ನನ್ನ ಸ್ಥಳ ಬಳಸಿ',sos:'ತುರ್ತು ಸಂದರ್ಭದಲ್ಲಿ ಮೊದಲು ಆಂಬ್ಯುಲೆನ್ಸ್‌ಗೆ ಕರೆ ಮಾಡಿ:',or:'ಅಥವಾ',help:'ಆರೋಗ್ಯ ಸಹಾಯವಾಣಿ:',all:'ಇಡೀ ರಾಜ್ಯ',hint:'ದೂರ ಅಳೆಯಲು ನಕ್ಷೆಯ ಮೇಲೆ ಎಲ್ಲಿಯಾದರೂ ಒತ್ತಿ. ಬೂದು ಚುಕ್ಕೆಗಳು ಆರೋಗ್ಯ ಉಪಕೇಂದ್ರವಿರುವ ಹಳ್ಳಿಗಳು.',sh:'ವಿಶೇಷ ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆಗಳು',sub:'ಇವು ಒಂದೇ ಬಗೆಯ ಕಾಯಿಲೆ ಅಥವಾ ರೋಗಿಗಳಿಗೆ ಮೀಸಲಾದ ಆಸ್ಪತ್ರೆಗಳು. ಆದ್ದರಿಂದ ಮೇಲಿನ ಪಟ್ಟಿಯಲ್ಲಿ ಸೇರಿಸಿಲ್ಲ.',ah:'ಹೊರಡುವ ಮೊದಲು',nt:'ಹೊರಡುವ ಮೊದಲು 104ಕ್ಕೆ ಕರೆ ಮಾಡಿ. ಕೆಲವು ಕೇಂದ್ರಗಳು ಇಲ್ಲಿಲ್ಲ, ಕೆಲವು ಸ್ಥಳಾಂತರಗೊಂಡಿರಬಹುದು ಅಥವಾ ಮುಚ್ಚಿರಬಹುದು.',nl:'ಎಲ್ಲ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಓದಿ',c0:'ತುರ್ತು ಸಂದರ್ಭ.',d0:'ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕೆಂದು ಈ ಪಟ್ಟಿ ನೋಡಿ ನಿರ್ಧರಿಸಬೇಡಿ. 108 ಅಥವಾ 112ಕ್ಕೆ ಕರೆ ಮಾಡಿ.',c1:'ಹೋಗುವ ಮೊದಲು 104ಕ್ಕೆ ಕರೆ ಮಾಡಿ.',d1:'ಮಾಹಿತಿಯನ್ನು ಕೊನೆಯದಾಗಿ ಯಾವಾಗ ಪರಿಶೀಲಿಸಲಾಗಿದೆ ಎಂದು ತಿಳಿದಿಲ್ಲ. ಕೇಂದ್ರವು ಸ್ಥಳಾಂತರಗೊಂಡಿರಬಹುದು ಅಥವಾ ಮುಚ್ಚಿರಬಹುದು.',c2:'ವೈದ್ಯರು, ಹಾಸಿಗೆ ಮತ್ತು ಸಮಯವನ್ನು ಪರಿಶೀಲಿಸಿಲ್ಲ.',d2:'“24×7” ಎಂದು ನಮೂದಾಗಿದ್ದರೂ ರಾತ್ರಿ ವೈದ್ಯರು ಇರುತ್ತಾರೆ ಎಂಬ ಖಾತ್ರಿಯಿಲ್ಲ. ಇಲ್ಲಿ ಹೇಳಿರುವ ಸೇವೆಗಳು ಎಲ್ಲ ಕೇಂದ್ರಗಳಲ್ಲೂ ಇರದಿರಬಹುದು.',c3:'ಕೆಲವು ಕೇಂದ್ರಗಳು ಇಲ್ಲಿಲ್ಲ.',d3:'ಸುಮಾರು 360 ಪ್ರಾಥಮಿಕ ಆರೋಗ್ಯ ಕೇಂದ್ರಗಳು ಮತ್ತು ಕ್ಲಿನಿಕ್‌ಗಳು ಈ ಪಟ್ಟಿಯಲ್ಲಿಲ್ಲ. ಇಲ್ಲಿ ತೋರಿಸಿದ್ದಕ್ಕಿಂತ ಹತ್ತಿರದ ಕೇಂದ್ರ ಇರಬಹುದು.',c4:'ನಕ್ಷೆಯ ಸ್ಥಳ ತಪ್ಪಾಗಿರಬಹುದು.',d4:'ಹತ್ತಿರ ತಲುಪಿದಾಗ ಸ್ಥಳೀಯರನ್ನು ಕೇಳಿ. ಪಿನ್‌ಕೋಡ್ ಹುಡುಕಿದಾಗ ದೂರವನ್ನು ಆ ಪ್ರದೇಶದ ಅಂದಾಜು ಮಧ್ಯಭಾಗದಿಂದ ಅಳೆಯಲಾಗುತ್ತದೆ.',c5:'ಇಲ್ಲಿರುವುದು ನೇರ ದೂರ.',d5:'ರಸ್ತೆಯ ದೂರ ಸಾಮಾನ್ಯವಾಗಿ ಹೆಚ್ಚಿರುತ್ತದೆ.',c6:'ಬೆಂಗಳೂರಿನ ಕೇಂದ್ರಗಳು.',d6:'ಹೆಚ್ಚಿನ ನಮ್ಮ ಕ್ಲಿನಿಕ್‌ಗಳ ಮಾಹಿತಿ 2023ರದು. ಕೆಲವು ಕೇಂದ್ರಗಳಿಗೆ ಪ್ರದೇಶದ ಹೆಸರು ಕೊಡಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಫಲಕದ ಮೇಲಿನ ಹೆಸರು ಬೇರೆ ಇರಬಹುದು.',c7:'ಕರ್ನಾಟಕದ ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆಗಳು ಮಾತ್ರ.',d7:'ಗಡಿಯ ಬಳಿ, ಪಕ್ಕದ ರಾಜ್ಯದ ಆಸ್ಪತ್ರೆ ಹತ್ತಿರವಿರಬಹುದು. ಇಎಸ್ಐ ಆಸ್ಪತ್ರೆಗಳನ್ನು ಸೇರಿಸಿಲ್ಲ.',c8:'ಇದು ವೈದ್ಯಕೀಯ ಸಲಹೆ ಅಲ್ಲ.',d8:'ಆಸ್ಪತ್ರೆಗಳು ಎಲ್ಲಿವೆ ಎಂದು ಮಾತ್ರ ತೋರಿಸುತ್ತದೆ. ನಿಮ್ಮ ಕಾಯಿಲೆಗೆ ಯಾವುದು ಸರಿ ಎಂದು ಹೇಳುವುದಿಲ್ಲ.',c9:'Google Maps ಲಿಂಕ್‌ಗಳು ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಹಂಚಿಕೊಳ್ಳುತ್ತವೆ.',d9:'ಲಿಂಕ್ ತೆರೆದಾಗ ನೀವು ಹುಡುಕಿದ ಸ್ಥಳ ಅಥವಾ ನಿಮ್ಮ ಸ್ಥಳ Google‌ಗೆ ಹೋಗುತ್ತದೆ.',c10:'ಕನ್ನಡ ಪಠ್ಯ.',d10:'ಈ ಅನುವಾದವನ್ನು ಕನ್ನಡ ಮಾತೃಭಾಷಿಕರು ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ. ಗೊಂದಲವಿದ್ದರೆ ಇಂಗ್ಲಿಷ್ ಪಠ್ಯ ನೋಡಿ.',src:'ಮೂಲಗಳು:',ind:'ಇದು ಸ್ವತಂತ್ರ ಜಾಲತಾಣ, ಸರ್ಕಾರದ್ದಲ್ಲ.',
+q:'ಪಿನ್‌ಕೋಡ್, ಊರು ಅಥವಾ ಹಳ್ಳಿ',other:'English',km:'ಕಿ.ಮೀ',m:'ಮೀ',lv:['ಪ್ರಾಥಮಿಕ ಆರೋಗ್ಯ ಕೇಂದ್ರ (PHC)','ಸಮುದಾಯ ಆರೋಗ್ಯ ಕೇಂದ್ರ (CHC)','ತಾಲ್ಲೂಕು ಆಸ್ಪತ್ರೆ','ಜಿಲ್ಲಾ ಆಸ್ಪತ್ರೆ','ವೈದ್ಯಕೀಯ ಕಾಲೇಜು ಆಸ್ಪತ್ರೆ'],short:en.short,
+use:['ಜ್ವರ, ಲಸಿಕೆ, ಗರ್ಭಿಣಿಯರ ತಪಾಸಣೆ, ಬಿಪಿ, ಸಕ್ಕರೆ ಕಾಯಿಲೆ ಮತ್ತು ಸಣ್ಣ ಗಾಯಗಳಿಗೆ ಮೊದಲು ಇಲ್ಲಿಗೆ ಹೋಗಿ.','ಸುಮಾರು 30 ಹಾಸಿಗೆಗಳು. ಹೆರಿಗೆ, ಸಾಮಾನ್ಯ ಕಾಯಿಲೆಗಳಿಗೆ ದಾಖಲಾತಿ, ಕೆಲವು ತಜ್ಞ ವೈದ್ಯರು.','ಹೆಚ್ಚು ತಜ್ಞ ವೈದ್ಯರು. ಹಲವು ಕಡೆ ಸಿಸೇರಿಯನ್ ಹೆರಿಗೆ.','ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ, ತೀವ್ರ ನಿಗಾ ಘಟಕ, ಎಕ್ಸ್-ರೇ ಮತ್ತು ಸ್ಕ್ಯಾನ್, ಹೆಚ್ಚಿನ ತಜ್ಞರು.','ಕ್ಲಿಷ್ಟ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ ಮತ್ತು ಉನ್ನತ ತಜ್ಞ ಚಿಕಿತ್ಸೆ.'],
+dir:'Google Maps ನಲ್ಲಿ ದಾರಿ ನೋಡಿ',next:'ನಂತರದ ಹತ್ತಿರದವು',old:'2023ರ ಪಟ್ಟಿಯಿಂದ. ಈಗಲೂ ತೆರೆದಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.',h24:'24×7 ಎಂದು ನಮೂದಾಗಿದೆ',urban:'ನಗರ ಕೇಂದ್ರ',same:'ಜಿಲ್ಲಾ ಆಸ್ಪತ್ರೆಯ ಸ್ಥಳದಲ್ಲೇ ಇದೆ. ಇದು ಬೋಧನಾ ಆಸ್ಪತ್ರೆಯೂ ಹೌದು.',new:'ಹೊಸ ಕಾಲೇಜು (2021ರ ನಂತರ): ಕೆಲವು ಉನ್ನತ ತಜ್ಞ ಸೇವೆಗಳು ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲದಿರಬಹುದು.',dist:'ಜಿಲ್ಲೆ',from:'ಇಲ್ಲಿಂದ ನೇರ ದೂರ',pin:'ಪಿನ್‌ಕೋಡ್ ಪ್ರದೇಶದ ಅಂದಾಜು ಮಧ್ಯಭಾಗದಿಂದ ಅಳೆಯಲಾಗಿದೆ',ex:'ಉದಾಹರಣೆ ಸ್ಥಳ. ಮೇಲೆ ನಿಮ್ಮ ಊರನ್ನು ಹುಡುಕಿ.',point:'ನಕ್ಷೆಯ ಸ್ಥಳ',me:'ನಿಮ್ಮ ಸ್ಥಳ',near:'ಹತ್ತಿರ',none:'ಸಿಗಲಿಲ್ಲ. ಹತ್ತಿರದ ಊರು, ತಾಲ್ಲೂಕು ಅಥವಾ ಪಿನ್‌ಕೋಡ್ ಪ್ರಯತ್ನಿಸಿ.',out:'ಈ ಸ್ಥಳ ಕರ್ನಾಟಕದ ಹೊರಗಿದೆ. ರಾಜ್ಯದ ಒಳಗಿನ ಆಸ್ಪತ್ರೆಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸಲಾಗಿದೆ.',gpsno:'ನಿಮ್ಮ ಸ್ಥಳ ತಿಳಿಯಲಿಲ್ಲ. ಪಿನ್‌ಕೋಡ್ ಬರೆಯಿರಿ ಅಥವಾ ನಕ್ಷೆಯ ಮೇಲೆ ಒತ್ತಿ.',fail:'ಪಟ್ಟಿ ತೆರೆಯಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',bear:['ಉತ್ತರ','ಈಶಾನ್ಯ','ಪೂರ್ವ','ಆಗ್ನೇಯ','ದಕ್ಷಿಣ','ನೈಋತ್ಯ','ಪಶ್ಚಿಮ','ವಾಯವ್ಯ'],
+sp:{cancer:'ಕ್ಯಾನ್ಸರ್',heart:'ಹೃದಯ',child:'ಮಕ್ಕಳು',kidney:'ಮೂತ್ರಪಿಂಡ',trauma:'ಅಪಘಾತ ಮತ್ತು ಮೂಳೆ',chest:'ಶ್ವಾಸಕೋಶ ಮತ್ತು ಕ್ಷಯ',women:'ಮಹಿಳೆಯರು, ಹೆರಿಗೆ ಮತ್ತು ನವಜಾತ ಶಿಶು',mind:'ಮಾನಸಿಕ ಆರೋಗ್ಯ ಮತ್ತು ಮೆದುಳು',eye:'ಕಣ್ಣು'}};
+// Other spellings people type -> the spelling in the data
+const alias={bangalore:'Bengaluru Urban',bengaluru:'Bengaluru Urban','ಬೆಂಗಳೂರು':'Bengaluru Urban',mysore:'Mysuru','ಮೈಸೂರು':'Mysuru',belgaum:'Belagavi','ಬೆಳಗಾವಿ':'Belagavi',gulbarga:'Kalaburagi','ಕಲಬುರಗಿ':'Kalaburagi',shimoga:'Shivamogga','ಶಿವಮೊಗ್ಗ':'Shivamogga',tumkur:'Tumakuru','ತುಮಕೂರು':'Tumakuru',bijapur:'Vijayapura','ವಿಜಯಪುರ':'Vijayapura',bellary:'Ballari','ಬಳ್ಳಾರಿ':'Ballari',davangere:'Davanagere','ದಾವಣಗೆರೆ':'Davanagere',chikmagalur:'Chikkamagaluru','ಚಿಕ್ಕಮಗಳೂರು':'Chikkamagaluru',coorg:'Kodagu','ಕೊಡಗು':'Kodagu','ಹಾಸನ':'Hassan','ಮಂಡ್ಯ':'Mandya','ಬೀದರ್':'Bidar','ರಾಯಚೂರು':'Raichur','ಕೊಪ್ಪಳ':'Koppal','ಗದಗ':'Gadag','ಧಾರವಾಡ':'Dharwad','ಹಾವೇರಿ':'Haveri','ಉಡುಪಿ':'Udupi','ಕೋಲಾರ':'Kolar','ಯಾದಗಿರಿ':'Yadgir','ರಾಮನಗರ':'Ramanagara','ಚಿತ್ರದುರ್ಗ':'Chitradurga','ಬಾಗಲಕೋಟೆ':'Bagalkote','ಚಾಮರಾಜನಗರ':'Chamarajanagara','ಚಿಕ್ಕಬಳ್ಳಾಪುರ':'Chikkaballapura',hubli:'Hubballi','ಹುಬ್ಬಳ್ಳಿ':'Hubballi',mangalore:'Mangaluru','ಮಂಗಳೂರು':'Mangaluru',madikeri:'Kodagu',karwar:'Uttara Kannada','ಕಾರವಾರ':'Uttara Kannada'};
+const col=['#e8641b','#1f6fb5','#2b2f2d','#16794c','#ffc91f'];
+let lang=store.get('lang')==='kn'?'kn':'en',T=en,F=[],P=[],at=null,top5=[],V={x:76.3,y:14.9,s:60};
+const km=(a,b,c,d)=>{const r=Math.PI/180,h=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const near=(l,a,b,n)=>F.filter(f=>f[0]===l).map(f=>({f,d:km(a,b,f[3],f[4])})).sort((x,y)=>x.d-y.d).slice(0,n);
+const num=d=>d<.975?[Math.max(50,Math.round(d*20)*50),T.m]:[d<10?d.toFixed(1):Math.round(d),T.km];
+const key=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'').replace(/(.)\1/g,'$1').replace(/th/g,'t').replace(/oo/g,'u').replace(/ee/g,'i');
+const url=f=>`https://www.google.com/maps/dir/?api=1&origin=${at.lat},${at.lon}&destination=${f[3]},${f[4]}`;
+const full=f=>f[0]>1||/Hospital|Maternity|Clinic|Dispensary|Health Centre/.test(f[1])?f[1]:f[1]+(f[0]?' CHC':' PHC');
+const way=f=>{const y=f[3]-at.lat,x=(f[4]-at.lon)*Math.cos(at.lat*Math.PI/180);return T.bear[Math.round((Math.atan2(x,y)*180/Math.PI+360)/45)%8]};
+const link=(f,t,c='')=>`<a ${c} target="_blank" rel="noopener" href="${url(f)}">${t}</a>`;
+function words(){T=lang==='kn'?kn:en;document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]);$('q').placeholder=T.q;$('q').setAttribute('aria-label',T.q);$('lang').textContent=T.other;$('lang').lang=lang==='kn'?'en':'kn'}
+function warn(s){$('warn').hidden=!s;$('warn').textContent=s||''}
+function show(fit=true){
+  words();if(!at||!F.length)return;
+  $('place').textContent=at.kind==='point'?T.point:at.kind==='me'?T.me:at.name;
+  $('where').textContent=at.kind==='ex'?T.ex:at.kind==='pin'?T.pin:T.from;
+  const closest=Math.min(...P.map(p=>km(at.lat,at.lon,p[2],p[3])));warn(closest>25?T.out:'');
+  const L=[0,1,2,3,4].map(l=>near(l,at.lat,at.lon,4));top5=L.map(a=>a[0]);
+  $('rungs').innerHTML=L.map((a,l)=>{const {f,d}=a[0],[n,u]=num(d),same=l===4&&km(f[3],f[4],L[3][0].f[3],L[3][0].f[4])<.3;
+    return `<article class="rung" style="--c:${col[l]}"><a class="stone" target="_blank" rel="noopener" href="${url(f)}" aria-label="${T.dir}: ${esc(full(f))}"><i></i><b>${n}</b><span>${u}</span></a><div><h3>${T.lv[l]}</h3><p class="name">${link(f,esc(full(f)))}</p><p>${esc(f[2])} ${T.dist}, ${way(f)} ${f[6]==='urban'?`(${T.urban}) `:''}${f[5]?`<span class="tag">${T.h24}</span>`:''}</p><p class="for">${T.use[l]}</p>${same?`<p class="for">${T.same}</p>`:''}${f[7]==='KSRSAC'&&!l?`<p class="for">${T.old}</p>`:''}${f[6]==='new'?`<p class="for">${T.new}</p>`:''}<div class="acts">${link(f,T.dir,'class="go"')}<details><summary>${T.next}</summary><ul class="more">${a.slice(1).map(x=>`<li>${link(x.f,esc(full(x.f)))}<b>${num(x.d).join(' ')}</b></li>`).join('')}</ul></details></div></div></article>`}).join('');
+  $('spec').innerHTML=near(5,at.lat,at.lon,99).map(({f,d})=>`<li>${link(f,esc(f[1]))}<div>${T.sp[f[6]]}, ${num(d).join(' ')}</div></li>`).join('');
+  if(fit)frame();draw()}
+function go(lat,lon,kind,name){at={lat,lon,kind,name};if(kind!=='ex'&&kind!=='me')store.set('at',at);show()}
+// map
+const cv=$('map'),cx=cv.getContext('2d');let W=0,H=0;
+const px=(a,b)=>[W/2+(b-V.x)*V.s*.967,H/2-(a-V.y)*V.s],ll=(x,y)=>[V.y-(y-H/2)/V.s,V.x+(x-W/2)/V.s/.967];
+function whole(){V={x:76.3,y:15.03,s:Math.min(W/4.7,H/7.3)};draw()}
+function frame(){const r=Math.max(.12,...top5.map(t=>Math.max(Math.abs(t.f[3]-at.lat),Math.abs(t.f[4]-at.lon))));V={x:at.lon,y:at.lat,s:Math.min(W,H)/2/(r*1.22)}}
+function zoom(k){V.s=Math.min(9000,Math.max(30,V.s*k));draw()}
+function draw(){
+  if(!W)return;const css=getComputedStyle(document.documentElement),probe=n=>{cv.style.color=`var(--${n})`;return getComputedStyle(cv).color},dot=probe('dot'),ink=probe('ink'),bg=probe('map');
+  cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);cx.clearRect(0,0,W,H);
+  const in_=p=>p[0]>-9&&p[0]<W+9&&p[1]>-9&&p[1]<H+9,z=Math.min(2.2,Math.max(.8,V.s/130));
+  cx.fillStyle=dot;for(const p of P)if(p[4]===2){const q=px(p[2],p[3]);if(in_(q))cx.fillRect(q[0]-z/2,q[1]-z/2,z,z)}
+  for(const f of F)if(f[0]<5){const q=px(f[3],f[4]);if(!in_(q))continue;const r=[.9,1.5,2,3,3][f[0]]*Math.min(2,Math.max(1,V.s/160));cx.fillStyle=f[0]===2?ink:col[f[0]];cx.globalAlpha=f[0]?1:.75;cx.beginPath();cx.arc(q[0],q[1],r,0,7);cx.fill()}
+  cx.globalAlpha=1;if(!at||!top5.length)return;const o=px(at.lat,at.lon),used=top5.map(t=>{const q=px(t.f[3],t.f[4]);return[q[0]-9,q[1],18]});
+  for(const [l,t] of [...top5.entries()].reverse()){const q=px(t.f[3],t.f[4]);cx.strokeStyle=l===2?ink:col[l];cx.lineWidth=3;cx.beginPath();cx.moveTo(...o);cx.lineTo(...q);cx.stroke()}
+  cx.font='800 14px Mukta,"Noto Sans Kannada",sans-serif';cx.textBaseline='middle';
+  for(const [l,t] of [...top5.entries()].reverse()){const q=px(t.f[3],t.f[4]);cx.fillStyle=col[l];cx.strokeStyle='#fff';cx.lineWidth=2;cx.beginPath();cx.arc(...q,8,0,7);cx.fill();cx.stroke();
+    const s=full(t.f).split(',')[0]===('District Hospital')?full(t.f).split(', ')[1]:full(t.f).split(',')[0],w=cx.measureText(s).width;let x=q[0]+13;if(x+w>W-6)x=q[0]-13-w;const y=Math.max(12,Math.min(H-12,q[1]));
+    if(x<2||!in_(q)||used.some(u=>x<u[0]+u[2]+4&&x+w>u[0]-4&&Math.abs(y-u[1])<17)||(Math.abs(y-o[1])<14&&x<o[0]+10&&x+w>o[0]-10))continue;used.push([x,y,w]);cx.lineWidth=4;cx.strokeStyle=bg;cx.strokeText(s,x,y);cx.fillStyle=ink;cx.fillText(s,x,y)}
+  cx.fillStyle=ink;cx.strokeStyle=bg;cx.lineWidth=3;cx.beginPath();cx.arc(...o,7,0,7);cx.fill();cx.stroke()}
+const ro=new ResizeObserver(()=>{const first=!W;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*devicePixelRatio;cv.height=H*devicePixelRatio;if(first&&!at)whole();else{if(at&&top5.length)frame();draw()}});ro.observe(cv);
+const mo=new MutationObserver(draw);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);document.fonts?.ready.then(draw);
+const fingers=new Map();let moved=0;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);if(!fingers.size)moved=0;fingers.set(e.pointerId,[e.offsetX,e.offsetY]);if(fingers.size>1)moved=99};
+cv.onpointermove=e=>{const p=fingers.get(e.pointerId);if(!p)return;const n=[e.offsetX,e.offsetY],o=[...fingers].find(f=>f[0]!==e.pointerId)?.[1];
+  if(o){const a=Math.hypot(p[0]-o[0],p[1]-o[1]),b=Math.hypot(n[0]-o[0],n[1]-o[1]);if(a>5)zoom(b/a)}else{moved+=Math.hypot(n[0]-p[0],n[1]-p[1]);if(moved>6){V.x-=(n[0]-p[0])/V.s/.967;V.y+=(n[1]-p[1])/V.s;draw()}}fingers.set(e.pointerId,n)};
+cv.onpointerup=e=>{if(fingers.size===1&&moved<=6&&F.length){const [a,b]=ll(e.offsetX,e.offsetY);go(+a.toFixed(5),+b.toFixed(5),'point')}fingers.delete(e.pointerId)};cv.onpointercancel=e=>fingers.delete(e.pointerId);
+$('in').onclick=()=>zoom(1.6);$('out').onclick=()=>zoom(1/1.6);$('all').onclick=whole;
+// search
+let hits=[],sel=0;
+function search(s){s=s.trim();const c=s.match(/^(-?\d{1,2}\.\d+)[ ,]+(\d{2,3}\.\d+)$/);if(c)return[[s,'',+c[1],+c[2],4]];
+  if(/^\d/.test(s)){const d=s.replace(/\D/g,'');return d.length<3?[]:P.filter(p=>p[4]===3&&p[0].startsWith(d)).slice(0,8)}
+  const al=Object.keys(alias).filter(a=>s.length>2&&a.startsWith(s.toLowerCase())).map(a=>alias[a]),k=key(s);if(k.length<2&&!al.length)return[];
+  return P.filter(p=>p[4]!==3).map(p=>{const i=al.includes(p[0])&&p[4]<2?0:k.length<2?-1:p.k===k?0:p.k.indexOf(k);return[i<0?99:(i?6:p.k===k||al.includes(p[0])?0:3)+p[4],p]}).filter(a=>a[0]<99).sort((a,b)=>a[0]-b[0]||a[1][0].length-b[1][0].length||a[1][0].localeCompare(b[1][0])).slice(0,12).map(a=>a[1])}
+function list(){const s=$('q').value;hits=search(s);sel=0;const open=s.trim().length>1;$('list').hidden=!open;$('q').setAttribute('aria-expanded',open);
+  $('list').innerHTML=hits.length?hits.map((p,i)=>{const t=p[4]===2?near(2,p[2],p[3],1)[0]?.f[1].replace(/ Taluk| Hospital|, ?$/g,'').trim():'';return`<li role="option" id="o${i}" data-i="${i}" aria-selected="${i===sel}">${esc(p[0])}<small>${esc(p[1]||T.dist)}${t&&t!==p[0]?`, ${T.near} ${esc(t)}`:''}</small></li>`}).join(''):`<li>${T.none}</li>`;if(hits.length)$('q').setAttribute('aria-activedescendant','o0')}
+function pick(i){const p=hits[i];if(!p)return;$('q').value=p[0];close();$('q').blur();go(p[2],p[3],p[4]===3?'pin':p[4]===4?'point':'place',p[4]===3?`${p[0]} (${p[1]})`:p[1]&&p[1]!==p[0]?`${p[0]}, ${p[1]}`:p[0])}
+function close(){$('list').hidden=true;$('q').setAttribute('aria-expanded',false);$('q').removeAttribute('aria-activedescendant')}
+$('q').oninput=list;$('q').onfocus=()=>{$('q').select()};$('q').onblur=()=>setTimeout(close,150);
+$('q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if($('list').hidden)list();pick(sel)}else if(e.key==='Escape')close();else if(/^Arrow(Up|Down)$/.test(e.key)&&hits.length){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;[...$('list').children].forEach((l,i)=>l.setAttribute('aria-selected',i===sel));$('o'+sel).scrollIntoView({block:'nearest'});$('q').setAttribute('aria-activedescendant','o'+sel)}};
+$('list').onpointerdown=e=>{e.preventDefault()};$('list').onclick=e=>{const l=e.target.closest('[data-i]');if(l)pick(+l.dataset.i)};
+$('lang').onclick=()=>{lang=lang==='en'?'kn':'en';store.set('lang',lang);show(false)};
+// Location works where the site is hosted on its own https address; frames that forbid it get no button.
+const pol=document.permissionsPolicy||document.featurePolicy;$('gps').hidden=!navigator.geolocation||!isSecureContext||window!==window.top||pol?.allowsFeature?.('geolocation')===false;
+$('gps').onclick=()=>navigator.geolocation.getCurrentPosition(p=>go(p.coords.latitude,p.coords.longitude,'me'),()=>warn(T.gpsno),{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+words();
+Promise.all(['facilities.json','places.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw r.status;return r.json()}))).then(([f,p])=>{F=f;P=p;
+  P.push(['Hubballi','Dharwad',15.3633,75.1299,1],['Mangaluru','Dakshina Kannada',12.8673,74.8433,1]);P.forEach(x=>x.k=key(x[0]));
+  const s=store.get('at');if(s&&isFinite(s.lat)&&isFinite(s.lon))go(s.lat,s.lon,s.kind,s.name);else{const e=P.find(x=>/^Sirsi/.test(x[0]));go(e[2],e[3],'ex',`${e[0]}, ${e[1]}`)}
+}).catch(e=>{console.error(e);$('place').textContent='';warn(T.fail)});
+}
+</script></body></html>
